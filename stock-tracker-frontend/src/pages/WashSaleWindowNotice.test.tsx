@@ -13,7 +13,7 @@ describe('sell-lot picker transaction warning', () => {
         { id: 'later', type: 'buy', date: '2026-11-05', daysFromSale: 30 },
       ],
     }))
-    expect(html).toContain('status-warning')
+    expect(html).toContain('status-error')
     expect(html).toContain('3 tracked buy/dividend transactions')
     expect(html).toContain('Dividend reinvestment')
     expect(html).toContain('30 days before')
@@ -27,7 +27,7 @@ describe('sell-lot picker transaction warning', () => {
     const html = renderToStaticMarkup(createElement(WashSaleWindowNotice, { saleDate: '2026-10-06', transactions: [] }))
     expect(html).toContain('No tracked buys or dividend reinvestments')
     expect(html).toContain('future unrecorded purchases')
-    expect(html).not.toContain('status-warning')
+    expect(html).not.toContain('status-error')
   })
 
   it('requests a valid sale date instead of showing a misleading no-match result', () => {

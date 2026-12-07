@@ -17,6 +17,7 @@ import messagesRoutes from './routes/messages.js';
 import pushRoutes from './routes/push.js';
 import watchlistRoutes from './routes/watchlist.js';
 import simulationRoutes from './routes/simulation.js';
+import sectorPerformanceRoutes from './routes/sector-performance.js';
 
 
 const app: Express = express();
@@ -53,6 +54,7 @@ app.use('/api/messages', messagesRoutes);
 app.use('/api/push', pushRoutes);
 app.use('/api/watchlist', watchlistRoutes);
 app.use('/api/simulation', simulationRoutes);
+app.use('/api/sector-performance', sectorPerformanceRoutes);
 
 // Error handling middleware
 app.use((err: any, req: Request, res: Response, next: NextFunction) => {

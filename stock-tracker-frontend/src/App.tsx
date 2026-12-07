@@ -17,6 +17,7 @@ import ReviewPage from './pages/ReviewPage'
 import MessagesPage, { MESSAGES_UPDATED_EVENT } from './pages/MessagesPage'
 import { TickerBadgeProvider } from './tickerBadges'
 import SimulationPage from './pages/SimulationPage'
+import SectorPerformancePage from './pages/SectorPerformancePage'
 
 const UNREAD_MESSAGES_POLL_MS = 5 * 60 * 1000
 
@@ -203,6 +204,7 @@ export default function App() {
                 <NavLink to="/comparison">vs Indexes</NavLink>
                 <NavLink to="/stock-performance">Stocks</NavLink>
                 <NavLink to="/red-green">Red/Green</NavLink>
+                <NavLink to="/sectors-industries">Sectors and Industries</NavLink>
                 <NavLink to="/allocations">Allocations</NavLink>
                 <NavLink to="/simulation">Simulation</NavLink>
               </div>
@@ -250,6 +252,7 @@ export default function App() {
             <Route path="/comparison-all" element={<ComparisonPage />} />
             <Route path="/stock-performance" element={<ComparisonPage graph="stocks" />} />
             <Route path="/red-green" element={<ComparisonPage graph="redGreen" />} />
+            <Route path="/sectors-industries" element={<SectorPerformancePage />} />
             <Route path="/simulation" element={<SimulationPage />} />
             <Route
               path="/insights"

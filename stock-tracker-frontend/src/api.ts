@@ -591,6 +591,18 @@ async function requestApi<T>(path: string, options: RequestOptions = {}): Promis
 // Cash API
 // ============================================================================
 
+export type SectorPerformance = {
+  startDate: string
+  endDate: string
+  sector: { ticker: string; label: string } | null
+  series: Array<{ ticker: string; label: string; points: Array<{ date: string; value: number }> }>
+  unavailable: string[]
+}
+
+export async function getSectorPerformance(sector?: string): Promise<SectorPerformance> {
+  return requestApi<SectorPerformance>(`/api/sector-performance${sector ? `?sector=${encodeURIComponent(sector)}` : ''}`)
+}
+
 export async function getPortfolioSummary(): Promise<PortfolioSummary> {
   return requestApi<PortfolioSummary>('/api/stocks/portfolio/summary')
 }

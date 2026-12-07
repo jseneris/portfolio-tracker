@@ -324,7 +324,7 @@ export function WashSaleWindowNotice({ transactions, saleDate }: {
     return <p className="muted-text">Choose a valid sale date to check tracked buys and dividend reinvestments in the wash-sale window.</p>
   }
   return (
-    <div className={transactions.length ? 'status status-warning' : 'status'} role="status">
+    <div className={transactions.length ? 'status status-error' : 'status'} role="status">
       <strong>{transactions.length
         ? `${transactions.length} tracked buy/dividend transaction${transactions.length === 1 ? '' : 's'} within the wash-sale window`
         : 'No tracked buys or dividend reinvestments within 30 days before or after this sale date.'}</strong>
